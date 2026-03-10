@@ -4,6 +4,8 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\UserManagementController;
 
 Route::get('/user-management', [UserManagementController::class, 'index']);
+Route::get('/user-management/create', [UserManagementController::class, 'create'])->name('user-management.create');
+Route::post('/user-management', [UserManagementController::class, 'store'])->name('user-management.store');
 /*
 |--------------------------------------------------------------------------
 | Web Routes
@@ -15,12 +17,6 @@ Route::get('/user-management', [UserManagementController::class, 'index']);
 |
 */
 
-Route::get('/', function ($users = [
-    [
-        'nama' => 'Fikri',
-        'npm' => '2317051061',
-        'jurusan' => 'Ilmu Komputer',
-        'prodi' => 'S1 Ilmu Komputer'
-    ]]) {
-    return view('user-management', compact('users'));
+Route::get('/', function () {
+    return view('user-management');
 });
