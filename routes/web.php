@@ -20,5 +20,5 @@ Route::delete('/user-management/{id}', [UserManagementController::class, 'destro
 */
 
 Route::get('/', function () {
-    return view('user-management');
+    return view('welcome');
 });
