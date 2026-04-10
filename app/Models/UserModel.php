@@ -3,12 +3,13 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
-use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Str;
+use Spatie\Permission\Traits\HasRoles;
+use Illuminate\Foundation\Auth\User as Authenticatable;
 
-class UserModel extends Model
+class UserModel extends Authenticatable
 {
-    use HasFactory;
+    use HasFactory, HasRoles;
 
     protected $table = 'user';
     protected $guarded = ['id'];
@@ -33,5 +34,12 @@ class UserModel extends Model
         return $this->join('kelas', 'kelas.id', '=', 'user.kelas_id')
             ->select('user.*', 'kelas.nama_kelas as nama_kelas')
             ->get();
+    }
+
+    public function getDosen()
+    {
+        return $this->whereHas('roles', function ($query) {
+            $query->where('name', 'dosen');
+        })->get();
     }
 }

@@ -6,6 +6,7 @@ use App\Models\Kelas;
 use App\Models\UserModel;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use Exception;
 use Log;
 
 class UserManagementController extends Controller
