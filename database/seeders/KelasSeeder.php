@@ -1,28 +1,29 @@
 <?php
-
+// database/seeders/KelasSeeder.php
 namespace Database\Seeders;
 
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
+use App\Models\Kelas;
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\Crypt;  // Jangan lupa!
 
 class KelasSeeder extends Seeder
 {
-    /**
-     * Run the database seeds.
-     */
     public function run(): void
     {
-        $data =[
-            'A',
-            'B',
-            'C',
-            'D',
-        ];
+        $data = ['Kelas A', 'Kelas B', 'Kelas C', 'Kelas D'];
+
+        // Hapus data lama sebelum seeding
+        Kelas::truncate();
 
         foreach ($data as $kelas) {
-            \App\Models\Kelas::create([
-                'nama_kelas' => $kelas
+            Kelas::create([
+                // Enkripsi nama kelas sebelum disimpan
+                'nama_kelas' => Crypt::encryptString($kelas),
             ]);
         }
+
+        $this->command->info('KelasSeeder: ' . count($data) . ' kelas berhasil di-seed dan dienkripsi.');
     }
 }
+
+

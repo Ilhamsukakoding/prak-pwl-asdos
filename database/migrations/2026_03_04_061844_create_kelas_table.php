@@ -11,11 +11,15 @@ return new class extends Migration
      */
     public function up(): void
     {
+        // database/migrations/xxxx_create_kelas_table.php
         Schema::create('kelas', function (Blueprint $table) {
             $table->id();
-            $table->string('nama_kelas');
+            // TEXT bukan string() — hasil enkripsi bisa sangat panjang!
+            $table->text('nama_kelas');
             $table->timestamps();
-        });
+});
+
+
     }
 
     /**
